@@ -13,7 +13,8 @@
 		"zip:firefox": "wxt zip -b firefox",
 		"compile": "tsc --noEmit",
 		"postinstall": "wxt prepare",
-		"check": "biome check --write"
+		"check": "biome check --write",
+		"prepare": "husky"
 	},
 	"dependencies": {
 		"solid-js": "^1.9.11"
@@ -21,6 +22,7 @@
 	"devDependencies": {
 		"@biomejs/biome": "^2.4.16",
 		"@wxt-dev/module-solid": "^1.1.4",
+		"husky": "^9.1.7",
 		"typescript": "^5.9.3",
 		"wxt": "^0.20.26"
 	}
