@@ -1,11 +1,17 @@
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "wxt";
+import { name } from "./package.json";
 
 // See https://wxt.dev/api/config.html
 export default defineConfig({
 	srcDir: "src",
 	imports: false,
 	modules: ["@wxt-dev/module-solid"],
+	manifest: {
+		name: name.charAt(0).toUpperCase() + name.slice(1),
+		author: { email: import.meta.env.WXT_EMAIL },
+		// homepage_url: "",
+	},
 	vite: () => ({
 		plugins: [tailwindcss()],
 	}),
