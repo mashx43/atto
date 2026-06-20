@@ -1,34 +1,51 @@
-import { createSignal } from "solid-js";
-import solidLogo from "@/assets/solid.svg";
-import wxtLogo from "/wxt.svg";
-import "./App.css";
+import { createSignal, onMount } from "solid-js";
+import { browser } from "#imports";
+import BookmarkList from "@/components/BookmarkList";
+import { getDomain } from "@/utils/domain";
 
 function App() {
-	const [count, setCount] = createSignal(0);
+	const [currentDomain, setCurrentDomain] = createSignal<string | null>(null);
+	const [currentUrl, setCurrentUrl] = createSignal<string | null>(null);
+
+	onMount(async () => {
+		try {
+			const [tab] = await browser.tabs.query({
+				active: true,
+				currentWindow: true,
+			});
+
+			if (tab?.url) {
+				setCurrentUrl(tab.url);
+				setCurrentDomain(getDomain(tab.url));
+			}
+		} catch (error) {
+			console.error("Failed to initialize App:", error);
+		}
+	});
 
 	return (
-		<>
-			<div>
-				<a href="https://wxt.dev" target="_blank" rel="noopener">
-					<img src={wxtLogo} class="logo" alt="WXT logo" />
-				</a>
-				<a href="https://solidjs.com" target="_blank" rel="noopener">
-					<img src={solidLogo} class="logo solid" alt="Solid logo" />
-				</a>
+		<div class="w-80 min-h-[400px]">
+			<div class="tabs tabs-border">
+				<input
+					type="radio"
+					name="tabs"
+					class="tab w-1/2"
+					aria-label={browser.i18n.getMessage("bookmarks")}
+					checked
+				/>
+				<div class="tab-content mt-2">
+					<BookmarkList domain={currentDomain()} currentUrl={currentUrl()} />
+				</div>
+
+				<input
+					type="radio"
+					name="tabs"
+					class="tab w-1/2"
+					aria-label={browser.i18n.getMessage("history")}
+				/>
+				<div class="tab-content mt-2"></div>
 			</div>
-			<h1>WXT + Solid</h1>
-			<div class="card">
-				<button type="button" onClick={() => setCount((count) => count + 1)}>
-					count is {count()}
-				</button>
-				<p>
-					Edit <code>popup/App.tsx</code> and save to test HMR
-				</p>
-			</div>
-			<p class="read-the-docs">
-				Click on the WXT and Solid logos to learn more
-			</p>
-		</>
+		</div>
 	);
 }
 

@@ -9,6 +9,8 @@ export default defineConfig({
 	modules: ["@wxt-dev/module-solid"],
 	manifest: {
 		name: name.charAt(0).toUpperCase() + name.slice(1),
+		default_locale: "en",
+		permissions: ["bookmarks", "tabs"],
 		author: { email: import.meta.env.WXT_EMAIL },
 		// homepage_url: "",
 	},

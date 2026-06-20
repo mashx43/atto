@@ -1,0 +1,14 @@
+{
+	"bookmarks": {
+		"message": "Bookmarks"
+	},
+	"current": {
+		"message": "Current"
+	},
+	"emptyMessage": {
+		"message": "No items found for this domain."
+	},
+	"history": {
+		"message": "History"
+	}
+}

@@ -1,0 +1,14 @@
+{
+	"bookmarks": {
+		"message": "ブックマーク"
+	},
+	"current": {
+		"message": "表示中"
+	},
+	"emptyMessage": {
+		"message": "このドメインのデータは見つかりませんでした。"
+	},
+	"history": {
+		"message": "履歴"
+	}
+}
