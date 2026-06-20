@@ -1,6 +1,7 @@
 import { createSignal, onMount } from "solid-js";
 import { browser } from "#imports";
 import BookmarkList from "@/components/BookmarkList";
+import HistoryList from "@/components/HistoryList";
 import { getDomain } from "@/utils/domain";
 
 function App() {
@@ -43,7 +44,9 @@ function App() {
 					class="tab w-1/2"
 					aria-label={browser.i18n.getMessage("history")}
 				/>
-				<div class="tab-content mt-2"></div>
+				<div class="tab-content mt-2">
+					<HistoryList domain={currentDomain()} currentUrl={currentUrl()} />
+				</div>
 			</div>
 		</div>
 	);
