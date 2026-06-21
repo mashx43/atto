@@ -1,12 +1,15 @@
-import { createSignal, onMount } from "solid-js";
+import { createSignal, For, onMount, Suspense } from "solid-js";
 import { browser } from "#imports";
-import BookmarkList from "@/components/BookmarkList";
-import HistoryList from "@/components/HistoryList";
-import { getDomain } from "@/utils/domain";
+import LinkButtonList from "@/components/LinkButtonList";
+import Loading from "@/components/Loading";
+import { TABS, type Tab } from "@/constants";
+import { createItemList } from "@/primitives/createItemList";
+import { getUrl } from "@/utils/url";
 
 function App() {
-	const [currentDomain, setCurrentDomain] = createSignal<string | null>(null);
-	const [currentUrl, setCurrentUrl] = createSignal<string | null>(null);
+	const [currentUrl, setCurrentUrl] = createSignal<URL | null>(null);
+	const [currentTab, setCurrentTab] = createSignal<Tab>("bookmarks");
+	const [item] = createItemList(currentUrl, currentTab);
 
 	onMount(async () => {
 		try {
@@ -16,8 +19,7 @@ function App() {
 			});
 
 			if (tab?.url) {
-				setCurrentUrl(tab.url);
-				setCurrentDomain(getDomain(tab.url));
+				setCurrentUrl(getUrl(tab.url));
 			}
 		} catch (error) {
 			console.error("Failed to initialize App:", error);
@@ -27,26 +29,23 @@ function App() {
 	return (
 		<div class="w-80 min-h-[400px]">
 			<div class="tabs tabs-border">
-				<input
-					type="radio"
-					name="tabs"
-					class="tab w-1/2"
-					aria-label={browser.i18n.getMessage("bookmarks")}
-					checked
-				/>
-				<div class="tab-content mt-2">
-					<BookmarkList domain={currentDomain()} currentUrl={currentUrl()} />
-				</div>
-
-				<input
-					type="radio"
-					name="tabs"
-					class="tab w-1/2"
-					aria-label={browser.i18n.getMessage("history")}
-				/>
-				<div class="tab-content mt-2">
-					<HistoryList domain={currentDomain()} currentUrl={currentUrl()} />
-				</div>
+				<For each={TABS}>
+					{(tab) => (
+						<input
+							type="radio"
+							name="tabs"
+							class="tab w-1/2"
+							aria-label={browser.i18n.getMessage(tab)}
+							checked={tab === currentTab()}
+							onInput={[setCurrentTab, tab]}
+						/>
+					)}
+				</For>
+			</div>
+			<div class="mt-2">
+				<Suspense fallback={<Loading />}>
+					<LinkButtonList items={item()} currentUrl={currentUrl()} />
+				</Suspense>
 			</div>
 		</div>
 	);

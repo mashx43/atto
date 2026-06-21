@@ -5,7 +5,7 @@ import { arrowNavigation } from "@/utils/arrow-navigation";
 
 interface Props {
 	items: LinkItem[];
-	currentUrl: string | null;
+	currentUrl: URL | null;
 }
 export default function LinkButtonList(props: Props): JSX.Element {
 	async function onClick(url: string) {
@@ -29,15 +29,14 @@ export default function LinkButtonList(props: Props): JSX.Element {
 					</li>
 				}
 			>
-				{(item) => (
-					<li classList={{ "menu-disabled": item.url === props.currentUrl }}>
-						<LinkButton
-							{...item}
-							isCurrent={item.url === props.currentUrl}
-							onClick={onClick}
-						/>
-					</li>
-				)}
+				{(item) => {
+					const disabled = item.url === props.currentUrl?.href;
+					return (
+						<li classList={{ "menu-disabled": disabled }}>
+							<LinkButton {...item} isCurrent={disabled} onClick={onClick} />
+						</li>
+					);
+				}}
 			</For>
 		</ul>
 	);
