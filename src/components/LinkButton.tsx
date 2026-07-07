@@ -4,6 +4,7 @@ import { browser } from "#imports";
 export interface LinkItem {
 	title: string;
 	url: string;
+	relativeUrl: string;
 }
 
 interface Props extends LinkItem {
@@ -26,7 +27,9 @@ export default function LinkButton(props: Props): JSX.Element {
 						</span>
 					</Show>
 				</div>
-				<span class="text-xs opacity-50 truncate w-full">{props.url}</span>
+				<span class="text-xs opacity-50 truncate w-full">
+					{props.relativeUrl}
+				</span>
 			</div>
 		</button>
 	);

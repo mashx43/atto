@@ -2,7 +2,7 @@ import { type Accessor, createResource } from "solid-js";
 import { type Browser, browser } from "#imports";
 import type { LinkItem } from "@/components/LinkButton";
 import type { Tab } from "@/constants";
-import { getUrl } from "@/utils/url";
+import { parseUrl, toRelativeUrl } from "@/utils/url";
 
 export function createItemList(
 	urlAccessor: Accessor<URL | null>,
@@ -31,9 +31,9 @@ interface QueryParams {
 	tab: Tab;
 }
 
-async function getBookmarks({ url }: QueryParams): Promise<LinkItem[]> {
+async function getBookmarks(params: QueryParams): Promise<LinkItem[]> {
 	const tree = await browser.bookmarks.getTree();
-	return extractBookmarksByDomain(tree, url.hostname);
+	return extractBookmarksByDomain(tree, params.url.hostname);
 }
 
 function extractBookmarksByDomain(
@@ -42,8 +42,11 @@ function extractBookmarksByDomain(
 	result: LinkItem[] = [],
 ): LinkItem[] {
 	for (const node of nodes) {
-		if (node.url && getUrl(node.url)?.hostname === domain) {
-			result.push({ title: node.title, url: node.url });
+		if (node.url) {
+			const urlObj = parseUrl(node.url);
+			if (urlObj?.hostname === domain) {
+				result.push(createLinkItem(node as RawLinkItem, urlObj));
+			}
 		}
 
 		if (node.children) {
@@ -54,8 +57,8 @@ function extractBookmarksByDomain(
 	return result;
 }
 
-async function getHistory({ url }: QueryParams): Promise<LinkItem[]> {
-	const domain = url.hostname;
+async function getHistory(params: QueryParams): Promise<LinkItem[]> {
+	const domain = params.url.hostname;
 	const items = await browser.history.search({
 		text: domain,
 		maxResults: 100,
@@ -69,15 +72,27 @@ async function getHistory({ url }: QueryParams): Promise<LinkItem[]> {
 		if (
 			item.url &&
 			!visitedUrls.has(item.url) &&
-			item.url !== url.href &&
-			getUrl(item.url)?.hostname === domain
+			item.url !== params.url.href
 		) {
-			visitedUrls.add(item.url);
-			result.push({
-				title: item.title || item.url,
-				url: item.url,
-			});
+			const urlObj = parseUrl(item.url);
+			if (urlObj?.hostname === domain) {
+				visitedUrls.add(item.url);
+				result.push(createLinkItem(item as RawLinkItem, urlObj));
+			}
 		}
 	}
 	return result;
+}
+
+interface RawLinkItem {
+	title?: string;
+	url: string;
+}
+
+function createLinkItem(item: RawLinkItem, urlObj: URL): LinkItem {
+	return {
+		title: item.title || item.url,
+		url: item.url,
+		relativeUrl: toRelativeUrl(urlObj),
+	};
 }
