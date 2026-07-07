@@ -8,7 +8,7 @@ import { TABS, type Tab } from "@/constants";
 import { createItemList } from "@/primitives/createItemList";
 import { parseUrl } from "@/utils/url";
 
-function App() {
+export default function App() {
 	const [currentUrl, setCurrentUrl] = createSignal<URL | null>(null);
 	const [currentTab, setCurrentTab] = createSignal<Tab>("bookmarks");
 	const [items] = createItemList(currentUrl, currentTab);
@@ -81,5 +81,3 @@ function App() {
 		</div>
 	);
 }
-
-export default App;
