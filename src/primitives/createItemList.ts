@@ -59,6 +59,7 @@ async function getHistory({ url }: QueryParams): Promise<LinkItem[]> {
 	const items = await browser.history.search({
 		text: domain,
 		maxResults: 100,
+		startTime: 0,
 	});
 
 	const result: LinkItem[] = [];
