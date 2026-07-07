@@ -1,15 +1,43 @@
-import { createSignal, For, onMount, Suspense } from "solid-js";
+import { createMemo, createSignal, For, onMount, Suspense } from "solid-js";
 import { browser } from "#imports";
+import FilterInput from "@/components/FilterInput";
+import type { LinkItem } from "@/components/LinkButton";
 import LinkButtonList from "@/components/LinkButtonList";
 import Loading from "@/components/Loading";
 import { TABS, type Tab } from "@/constants";
 import { createItemList } from "@/primitives/createItemList";
-import { getUrl } from "@/utils/url";
+import { parseUrl } from "@/utils/url";
 
 function App() {
 	const [currentUrl, setCurrentUrl] = createSignal<URL | null>(null);
 	const [currentTab, setCurrentTab] = createSignal<Tab>("bookmarks");
-	const [item] = createItemList(currentUrl, currentTab);
+	const [items] = createItemList(currentUrl, currentTab);
+	const [keyword, setKeyword] = createSignal("");
+
+	const filterdItems = createMemo<LinkItem[]>(() => {
+		const kw = keyword();
+		const currentItems = items() || [];
+		if (!kw) return currentItems;
+
+		const lowerKw = kw.toLowerCase();
+		let regex: RegExp | null = null;
+		try {
+			regex = new RegExp(kw, "i");
+		} catch {
+			// Ignore regex compile error, fallback to string matching
+		}
+
+		return currentItems.filter((item) => {
+			if (regex) {
+				return regex.test(item.title) || regex.test(item.relativeUrl);
+			}
+
+			return (
+				item.title.toLowerCase().includes(lowerKw) ||
+				item.relativeUrl.toLowerCase().includes(lowerKw)
+			);
+		});
+	});
 
 	onMount(async () => {
 		try {
@@ -19,7 +47,7 @@ function App() {
 			});
 
 			if (tab?.url) {
-				setCurrentUrl(getUrl(tab.url));
+				setCurrentUrl(parseUrl(tab.url));
 			}
 		} catch (error) {
 			console.error("Failed to initialize App:", error);
@@ -27,8 +55,11 @@ function App() {
 	});
 
 	return (
-		<div class="w-80 min-h-[400px]">
-			<div class="tabs tabs-border">
+		<div class="w-80 h-100 flex flex-col">
+			<div class="px-3 py-2">
+				<FilterInput onInput={setKeyword} />
+			</div>
+			<div class="tabs tabs-border border-b border-base-content/20">
 				<For each={TABS}>
 					{(tab) => (
 						<input
@@ -42,9 +73,9 @@ function App() {
 					)}
 				</For>
 			</div>
-			<div class="mt-2">
+			<div class="mt-2 pb-2 overflow-y-auto">
 				<Suspense fallback={<Loading />}>
-					<LinkButtonList items={item()} currentUrl={currentUrl()} />
+					<LinkButtonList items={filterdItems()} currentUrl={currentUrl()} />
 				</Suspense>
 			</div>
 		</div>

@@ -8,6 +8,9 @@
 	"emptyMessage": {
 		"message": "このドメインのデータは見つかりませんでした。"
 	},
+	"filterInputPlaceholder": {
+		"message": "タイトルやURLで絞り込む..."
+	},
 	"history": {
 		"message": "履歴"
 	}

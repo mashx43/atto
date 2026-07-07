@@ -8,6 +8,9 @@
 	"emptyMessage": {
 		"message": "No items found for this domain."
 	},
+	"filterInputPlaceholder": {
+		"message": "Filter by title or URL..."
+	},
 	"history": {
 		"message": "History"
 	}

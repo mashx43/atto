@@ -17,6 +17,7 @@
 		"prepare": "husky"
 	},
 	"dependencies": {
+		"lucide-solid": "^1.23.0",
 		"solid-js": "^1.9.11"
 	},
 	"devDependencies": {
