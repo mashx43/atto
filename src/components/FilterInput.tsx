@@ -1,6 +1,7 @@
 import { Search } from "lucide-solid";
 import { type JSX, onCleanup } from "solid-js";
 import { browser } from "#imports";
+import { ICON_SIZE } from "@/constants";
 
 interface Props {
 	onInput: (value: string) => void;
@@ -23,7 +24,7 @@ export default function FilterInput(props: Props): JSX.Element {
 
 	return (
 		<label class="input">
-			<Search size={16} />
+			<Search size={ICON_SIZE} />
 			<input
 				type="text"
 				name="filter"
