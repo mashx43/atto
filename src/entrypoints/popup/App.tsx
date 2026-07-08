@@ -1,4 +1,11 @@
-import { createMemo, createSignal, For, onMount, Suspense } from "solid-js";
+import {
+	createMemo,
+	createResource,
+	createSignal,
+	For,
+	onMount,
+	Suspense,
+} from "solid-js";
 import { browser } from "#imports";
 import FilterInput from "@/components/FilterInput";
 import type { LinkItem } from "@/components/LinkButton";
@@ -6,11 +13,18 @@ import LinkButtonList from "@/components/LinkButtonList";
 import Loading from "@/components/Loading";
 import { TABS, type Tab } from "@/constants";
 import { createItemList } from "@/primitives/createItemList";
+import {
+	DEFAULT_CURRENT_TAB,
+	getCurrentTab,
+	setCurrentTab,
+} from "@/utils/storage";
 import { parseUrl } from "@/utils/url";
 
 export default function App() {
 	const [currentUrl, setCurrentUrl] = createSignal<URL | null>(null);
-	const [currentTab, setCurrentTab] = createSignal<Tab>("bookmarks");
+	const [currentTab, { mutate }] = createResource(getCurrentTab, {
+		initialValue: DEFAULT_CURRENT_TAB,
+	});
 	const [items] = createItemList(currentUrl, currentTab);
 	const [keyword, setKeyword] = createSignal("");
 
@@ -58,6 +72,11 @@ export default function App() {
 		return `tab-${tab}`;
 	}
 
+	function handleTabInputChange(value: Tab): void {
+		mutate(value);
+		setCurrentTab(value);
+	}
+
 	return (
 		<div class="w-80 h-100 flex flex-col">
 			<header class="px-3 py-2">
@@ -80,7 +99,7 @@ export default function App() {
 								aria-selected={tab === currentTab()}
 								aria-controls="tab-content"
 								checked={tab === currentTab()}
-								onInput={[setCurrentTab, tab]}
+								onInput={[handleTabInputChange, tab]}
 							/>
 						)}
 					</For>
