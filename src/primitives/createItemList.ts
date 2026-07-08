@@ -2,6 +2,7 @@ import { type Accessor, createResource } from "solid-js";
 import { type Browser, browser } from "#imports";
 import type { LinkItem } from "@/components/LinkButton";
 import type { Tab } from "@/constants";
+import { getMaxHistoryResults } from "@/utils/storage";
 import { parseUrl, toRelativeUrl } from "@/utils/url";
 
 export function createItemList(
@@ -61,7 +62,7 @@ async function getHistory(params: QueryParams): Promise<LinkItem[]> {
 	const domain = params.url.hostname;
 	const items = await browser.history.search({
 		text: domain,
-		maxResults: 100,
+		maxResults: (await getMaxHistoryResults()) + 1, // Add 1 because the currently open page is included as the latest result
 		startTime: 0,
 	});
 

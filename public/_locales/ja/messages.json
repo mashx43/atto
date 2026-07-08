@@ -13,5 +13,23 @@
 	},
 	"history": {
 		"message": "履歴"
+	},
+	"maximumHistoryItems": {
+		"message": "履歴の最大取得件数"
+	},
+	"maximumHistoryItemsValidatorHint": {
+		"message": "1〜9999の数値を入力してください。"
+	},
+	"optionsTitle": {
+		"message": "Atto 設定"
+	},
+	"saveChanges": {
+		"message": "変更を保存"
+	},
+	"saving": {
+		"message": "保存中..."
+	},
+	"saveSuccessMessage": {
+		"message": "変更を保存しました。"
 	}
 }

@@ -13,5 +13,23 @@
 	},
 	"history": {
 		"message": "History"
+	},
+	"maximumHistoryItems": {
+		"message": "Maximum History Items"
+	},
+	"maximumHistoryItemsValidatorHint": {
+		"message": "Must be between be 1 to 9999."
+	},
+	"optionsTitle": {
+		"message": "Atto Options"
+	},
+	"saveChanges": {
+		"message": "Save Changes"
+	},
+	"saving": {
+		"message": "Saving..."
+	},
+	"saveSuccessMessage": {
+		"message": "Changes saved."
 	}
 }
