@@ -54,30 +54,48 @@ export default function App() {
 		}
 	});
 
+	function createTabId(tab: Tab): string {
+		return `tab-${tab}`;
+	}
+
 	return (
 		<div class="w-80 h-100 flex flex-col">
-			<div class="px-3 py-2">
+			<header class="px-3 py-2">
 				<FilterInput onInput={setKeyword} />
-			</div>
-			<div class="tabs tabs-border border-b border-base-content/20">
-				<For each={TABS}>
-					{(tab) => (
-						<input
-							type="radio"
-							name="tabs"
-							class="tab w-1/2"
-							aria-label={browser.i18n.getMessage(tab)}
-							checked={tab === currentTab()}
-							onInput={[setCurrentTab, tab]}
-						/>
-					)}
-				</For>
-			</div>
-			<div class="mt-2 pb-2 overflow-y-auto">
-				<Suspense fallback={<Loading />}>
-					<LinkButtonList items={filterdItems()} currentUrl={currentUrl()} />
-				</Suspense>
-			</div>
+			</header>
+			<main>
+				<div
+					role="tablist"
+					class="tabs tabs-border border-b border-base-content/20"
+				>
+					<For each={TABS}>
+						{(tab) => (
+							<input
+								id={createTabId(tab)}
+								role="tab"
+								type="radio"
+								name="tabs"
+								class="tab w-1/2"
+								aria-label={browser.i18n.getMessage(tab)}
+								aria-selected={tab === currentTab()}
+								aria-controls="tab-content"
+								checked={tab === currentTab()}
+								onInput={[setCurrentTab, tab]}
+							/>
+						)}
+					</For>
+				</div>
+				<div
+					id="tab-content"
+					role="tabpanel"
+					class="mt-2 pb-2 overflow-y-auto"
+					aria-labelledby={createTabId(currentTab())}
+				>
+					<Suspense fallback={<Loading />}>
+						<LinkButtonList items={filterdItems()} currentUrl={currentUrl()} />
+					</Suspense>
+				</div>
+			</main>
 		</div>
 	);
 }
