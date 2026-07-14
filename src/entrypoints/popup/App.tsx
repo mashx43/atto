@@ -82,7 +82,7 @@ export default function App() {
 			<header class="px-3 py-2">
 				<FilterInput onInput={setKeyword} />
 			</header>
-			<main>
+			<main class="flex flex-col min-h-0">
 				<div
 					role="tablist"
 					class="tabs tabs-border border-b border-base-content/20"
