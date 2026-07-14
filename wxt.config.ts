@@ -6,7 +6,8 @@ import { name } from "./package.json";
 export default defineConfig({
 	srcDir: "src",
 	imports: false,
-	modules: ["@wxt-dev/module-solid"],
+	modules: ["@wxt-dev/module-solid", "@wxt-dev/auto-icons"],
+	autoIcons: { baseIconPath: "assets/icon.svg", developmentIndicator: false },
 	manifest: {
 		name: name.charAt(0).toUpperCase() + name.slice(1),
 		default_locale: "en",
