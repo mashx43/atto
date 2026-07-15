@@ -20,7 +20,7 @@ export default function LinkButtonList(props: Props): JSX.Element {
 	}
 
 	return (
-		<ul ref={arrowNavigation} class="menu">
+		<ul ref={arrowNavigation} class="menu w-full">
 			<For
 				each={props.items}
 				fallback={
