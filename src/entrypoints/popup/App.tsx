@@ -79,7 +79,7 @@ export default function App() {
 
 	return (
 		<div class="w-80 h-100 flex flex-col">
-			<header class="px-3 py-2">
+			<header class="p-3">
 				<FilterInput onInput={setKeyword} />
 			</header>
 			<main class="flex flex-col min-h-0">
