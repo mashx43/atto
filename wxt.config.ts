@@ -12,7 +12,7 @@ export default defineConfig({
 		name: name.charAt(0).toUpperCase() + name.slice(1),
 		description: "__MSG_description__",
 		default_locale: "en",
-		permissions: ["bookmarks", "tabs", "history", "storage"],
+		permissions: ["bookmarks", "history", "activeTab", "storage"],
 		author: { email: import.meta.env.WXT_EMAIL },
 		// homepage_url: "",
 	},

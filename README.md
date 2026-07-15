@@ -19,6 +19,6 @@ A browser extension that displays a list of bookmarks and history from the same 
 This extension uses the following browser permissions to provide its features. No collected data is transmitted externally.
 - `bookmarks`: Used to search and display bookmarks from the same domain.
 - `history`: Used to search and display browsing history from the same domain.
-- `tabs`: Used to retrieve the URL of the active tab for domain filtering.
+- `activeTab`: Used to retrieve the URL of the active tab for domain filtering.
 - `storage`: Used to persist the last active tab state and the maximum history results limit.
 
