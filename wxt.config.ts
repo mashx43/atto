@@ -14,7 +14,8 @@ export default defineConfig({
 		default_locale: "en",
 		permissions: ["bookmarks", "history", "activeTab", "storage"],
 		author: { email: import.meta.env.WXT_EMAIL },
-		// homepage_url: "",
+		homepage_url:
+			"https://chromewebstore.google.com/detail/atto/lkjlbiicbflpkbbdfoocnoaflgojgjjf",
 	},
 	vite: () => ({
 		plugins: [tailwindcss()],
