@@ -2,6 +2,9 @@
 	"bookmarks": {
 		"message": "Bookmarks"
 	},
+	"description": {
+		"message": "A browser extension that displays a list of bookmarks and history from the same domain as the currently open web page, allowing for quick access."
+	},
 	"emptyMessage": {
 		"message": "No items found for this domain."
 	},
