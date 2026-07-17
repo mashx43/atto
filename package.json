@@ -2,7 +2,7 @@
 	"name": "atto",
 	"description": "A browser extension that displays a list of bookmarks and history from the same domain as the currently open web page, allowing for quick access.",
 	"private": true,
-	"version": "0.0.0",
+	"version": "1.0.0",
 	"type": "module",
 	"scripts": {
 		"dev": "wxt",
